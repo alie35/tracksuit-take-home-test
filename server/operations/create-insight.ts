@@ -1,21 +1,20 @@
 import type { Insight } from "$models/insight.ts";
 import type { HasDBClient } from "../shared.ts";
-import type * as insightsTable from "$tables/insights.ts";
+import * as insightsTable from "$tables/insights.ts";
 
 type Input = HasDBClient & {
-  insight: Insight;
+  insight: insightsTable.Insert;
 };
 
 export default (input: Input): Insight | undefined => {
-  console.log(`Creating insight for brand=${input.insight.brand}`);
+  console.log(`Creating insight:`, input.insight);
 
-  input.db
-    .sql`INSERT INTO insights (id, brand, createdAt, text) VALUES (${input.insight.id}, ${input.insight.brand}, ${input.insight.createdAt}, ${input.insight.text})`;
+  // Use the provided insertStatement
+  input.db.exec(insightsTable.insertStatement(input.insight));
 
+  // Get the last inserted row (since id is auto-increment)
   const [row] = input.db
-    .sql<
-    insightsTable.Row
-  >`SELECT * FROM insights WHERE id = ${input.insight.id} LIMIT 1`;
+    .sql<insightsTable.Row>`SELECT * FROM insights ORDER BY id DESC LIMIT 1`;
 
   if (row) {
     const result = { ...row, createdAt: new Date(row.createdAt) };

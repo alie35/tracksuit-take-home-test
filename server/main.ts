@@ -47,19 +47,25 @@ router.get("/insights/:id", (ctx) => {
   ctx.response.status = 200;
 });
 
-router.get("/insights/create", async (ctx) => {
+router.post("/insights/create", async (ctx) => {
   const body = ctx.request.body;
-  console.log(body);
+  const { brand, text } = await body.json(); // Parse the JSON body
 
-  const { insight } = await body.json(); // Parse the JSON body
-
-  if (!insight || typeof insight !== "object") {
+  if (!brand || !text) {
     ctx.response.body = { error: "Invalid request body" };
     ctx.response.status = 400;
     return;
   }
 
-  const result = createInsight({ db, insight });
+  // Parse brand to number and create Insert object
+  const insertData: insightsTable.Insert = {
+    brand: parseInt(brand, 10),
+    createdAt: new Date().toISOString(),
+    text: text,
+  };
+
+  console.log(`Creating insight:`, insertData);
+  const result = createInsight({ db, insight: insertData });
 
   if (!result) {
     ctx.response.body = { error: "Insight could not be created" };
@@ -79,6 +85,17 @@ router.get("/insights/delete", (ctx) => {
 });
 
 const app = new oak.Application();
+
+// CORS middleware
+app.use(async (ctx, next) => {
+  ctx.response.headers.set("Access-Control-Allow-Origin", "*");
+  ctx.response.headers.set(
+    "Access-Control-Allow-Methods",
+    "GET, POST, PUT, DELETE, OPTIONS",
+  );
+  ctx.response.headers.set("Access-Control-Allow-Headers", "Content-Type");
+  await next();
+});
 
 app.use(router.routes());
 app.use(router.allowedMethods());
