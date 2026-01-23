@@ -77,7 +77,7 @@ router.post("/insights/create", async (ctx) => {
   ctx.response.status = 200;
 });
 
-router.get("/insights/delete", (ctx) => {
+router.post("/insights/delete/:id", (ctx) => {
   const params = ctx.params as Record<string, any>;
   const result = deleteInsight({ db, id: params.id });
   ctx.response.body = result;

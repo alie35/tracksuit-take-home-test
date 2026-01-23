@@ -9,7 +9,20 @@ type InsightsProps = {
 };
 
 export const Insights = ({ insights, className }: InsightsProps) => {
-  const deleteInsight = () => undefined;
+  const deleteInsight = async (id: number) => {
+    const response = await fetch(`/api/insights/delete/${id}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    if (response.ok) {
+      return;
+    } else {
+      alert("Failed to delete insight");
+    }
+  };
 
   return (
     <div className={cx(className)}>
@@ -25,7 +38,7 @@ export const Insights = ({ insights, className }: InsightsProps) => {
                     <span>{createdAt?.toString()}</span>
                     <Trash2Icon
                       className={styles["insight-delete"]}
-                      onClick={deleteInsight}
+                      onClick={() => deleteInsight(id)}
                     />
                   </div>
                 </div>
