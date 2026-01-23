@@ -1,10 +1,12 @@
-import React from "react";
+import type React from "react";
 import { BRANDS } from "../../lib/consts.ts";
 import { Button } from "../button/button.tsx";
 import { Modal, type ModalProps } from "../modal/modal.tsx";
 import styles from "./add-insight.module.css";
 
-type AddInsightProps = ModalProps;
+type AddInsightProps = ModalProps & {
+  onInsightAdded?: () => void;
+};
 
 export const AddInsight = (props: AddInsightProps) => {
   const addInsight = async (e: React.FormEvent) => {
@@ -26,6 +28,7 @@ export const AddInsight = (props: AddInsightProps) => {
 
     if (response.ok) {
       props.onClose();
+      props.onInsightAdded?.();
     } else {
       alert("Failed to add insight");
     }

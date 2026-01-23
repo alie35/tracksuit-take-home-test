@@ -7,14 +7,20 @@ import type { Insight } from "../schemas/insight.ts";
 export const App = () => {
   const [insights, setInsights] = useState<Insight[]>([]);
 
+  const fetchInsights = async () => {
+    const res = await fetch(`/api/insights`);
+    const data = await res.json();
+    setInsights(data);
+  };
+
   useEffect(() => {
-    fetch(`/api/insights`).then(async (res) => setInsights(await res.json()));
+    fetchInsights();
   }, []);
 
   return (
     <main className={styles.main}>
-      <Header />
-      <Insights className={styles.insights} insights={insights} />
+      <Header onInsightAdded={fetchInsights} />
+      <Insights className={styles.insights} insights={insights} onInsightDeleted={fetchInsights} />
     </main>
   );
 };

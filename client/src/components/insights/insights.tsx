@@ -6,9 +6,10 @@ import type { Insight } from "../../schemas/insight.ts";
 type InsightsProps = {
   insights: Insight[];
   className?: string;
+  onInsightDeleted?: () => void;
 };
 
-export const Insights = ({ insights, className }: InsightsProps) => {
+export const Insights = ({ insights, className, onInsightDeleted }: InsightsProps) => {
   const deleteInsight = async (id: number) => {
     const response = await fetch(`/api/insights/delete/${id}`, {
       method: "POST",
@@ -18,6 +19,7 @@ export const Insights = ({ insights, className }: InsightsProps) => {
     });
 
     if (response.ok) {
+      onInsightDeleted?.();
       return;
     } else {
       alert("Failed to delete insight");
