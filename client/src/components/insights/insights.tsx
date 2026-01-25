@@ -9,7 +9,9 @@ type InsightsProps = {
   onInsightDeleted?: () => void;
 };
 
-export const Insights = ({ insights, className, onInsightDeleted }: InsightsProps) => {
+export const Insights = (
+  { insights, className, onInsightDeleted }: InsightsProps,
+) => {
   const deleteInsight = async (id: number) => {
     const response = await fetch(`/api/insights/delete/${id}`, {
       method: "POST",
@@ -40,7 +42,8 @@ export const Insights = ({ insights, className, onInsightDeleted }: InsightsProp
                     <span>{createdAt?.toString()}</span>
                     <Trash2Icon
                       className={styles["insight-delete"]}
-                      onClick={() => deleteInsight(id)}
+                      onClick={() =>
+                        deleteInsight(id)}
                     />
                   </div>
                 </div>

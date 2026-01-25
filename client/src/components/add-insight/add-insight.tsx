@@ -21,9 +21,9 @@ export const AddInsight = (props: AddInsightProps) => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-          brand,
-          text
-      })
+        brand,
+        text,
+      }),
     });
 
     if (response.ok) {
@@ -40,7 +40,9 @@ export const AddInsight = (props: AddInsightProps) => {
       <form className={styles.form} onSubmit={addInsight}>
         <label className={styles.field}>
           <select name="brand" className={styles["field-input"]}>
-            {BRANDS.map(({ id, name }) => <option value={id} key={id}>{name}</option>)}
+            {BRANDS.map(({ id, name }) => (
+              <option value={id} key={id}>{name}</option>
+            ))}
           </select>
         </label>
         <label className={styles.field}>
