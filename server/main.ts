@@ -50,43 +50,30 @@ router.get("/insights/:id", (ctx) => {
   ctx.response.status = 200;
 });
 
-router.post("/insights/create", async (ctx) => {
-  ctx.response.headers.set("Content-Type", "application/json");
-  const body = ctx.request.body;
-  const { brand, text } = await body.json(); // Parse the JSON body
+router.post("/insights", async (ctx) => {
+  try {
+    const body = await ctx.request.body.json();
+    const result = createInsight({ db, insight: body });
 
-  if (!brand || !text) {
-    ctx.response.body = { error: "Invalid request body" };
+    if (!result) {
+      ctx.response.body = { error: "Insight could not be created" };
+      ctx.response.status = 500;
+      return;
+    }
+
+    ctx.response.body = result;
+    ctx.response.status = 201;
+  } catch (_error) {
     ctx.response.status = 400;
-    return;
+    ctx.response.body = { error: "Invalid request" };
   }
-
-  // Parse brand to number and create Insert object
-  const insertData: insightsTable.Insert = {
-    brand: parseInt(brand, 10),
-    createdAt: new Date().toISOString(),
-    text: text,
-  };
-
-  console.log(`Creating insight:`, insertData);
-  const result = createInsight({ db, insight: insertData });
-
-  if (!result) {
-    ctx.response.body = { error: "Insight could not be created" };
-    ctx.response.status = 500;
-    return;
-  }
-
-  ctx.response.body = result;
-  ctx.response.status = 200;
 });
 
-router.post("/insights/delete/:id", (ctx) => {
+router.delete("/insights/:id", (ctx) => {
   ctx.response.headers.set("Content-Type", "application/json");
   const params = ctx.params as Record<string, any>;
-  const result = deleteInsight({ db, id: params.id });
-  ctx.response.body = result;
-  ctx.response.status = 200;
+  deleteInsight({ db, id: params.id });
+  ctx.response.status = 204;
 });
 
 const app = new oak.Application();

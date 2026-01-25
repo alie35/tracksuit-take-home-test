@@ -13,8 +13,8 @@ export const Insights = (
   { insights, className, onInsightDeleted }: InsightsProps,
 ) => {
   const deleteInsight = async (id: number) => {
-    const response = await fetch(`/api/insights/delete/${id}`, {
-      method: "POST",
+    const response = await fetch(`/api/insights/${id}`, {
+      method: "DELETE",
       headers: {
         "Content-Type": "application/json",
       },

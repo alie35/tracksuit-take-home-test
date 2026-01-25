@@ -15,13 +15,13 @@ export const AddInsight = (props: AddInsightProps) => {
     const brand = formData.get("brand") as string;
     const text = formData.get("text") as string;
 
-    const response = await fetch("/api/insights/create", {
+    const response = await fetch("/api/insights", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        brand,
+        brand: parseInt(brand, 10),
         text,
       }),
     });
