@@ -30,17 +30,20 @@ console.log("Initialising server");
 const router = new oak.Router();
 
 router.get("/_health", (ctx) => {
+  ctx.response.headers.set("Content-Type", "text/plain");
   ctx.response.body = "OK";
   ctx.response.status = 200;
 });
 
 router.get("/insights", (ctx) => {
+  ctx.response.headers.set("Content-Type", "application/json");
   const result = listInsights({ db });
   ctx.response.body = result;
   ctx.response.status = 200;
 });
 
 router.get("/insights/:id", (ctx) => {
+  ctx.response.headers.set("Content-Type", "application/json");
   const params = ctx.params as Record<string, any>;
   const result = lookupInsight({ db, id: params.id });
   ctx.response.body = result;
@@ -48,6 +51,7 @@ router.get("/insights/:id", (ctx) => {
 });
 
 router.post("/insights/create", async (ctx) => {
+  ctx.response.headers.set("Content-Type", "application/json");
   const body = ctx.request.body;
   const { brand, text } = await body.json(); // Parse the JSON body
 
@@ -78,6 +82,7 @@ router.post("/insights/create", async (ctx) => {
 });
 
 router.post("/insights/delete/:id", (ctx) => {
+  ctx.response.headers.set("Content-Type", "application/json");
   const params = ctx.params as Record<string, any>;
   const result = deleteInsight({ db, id: params.id });
   ctx.response.body = result;

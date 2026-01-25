@@ -4,11 +4,12 @@ import { Insights } from "./insights.tsx";
 
 const TEST_INSIGHTS = [
   {
+    id: 1,
     brand: 1,
     createdAt: new Date(),
     text: "Test insight",
   },
-  { brand: 2, createdAt: new Date(), text: "Another test insight" },
+  { id: 2, brand: 2, createdAt: new Date(), text: "Another test insight" },
 ];
 
 describe("insights", () => {
