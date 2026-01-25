@@ -87,4 +87,31 @@ describe("creating insights in the database", () => {
       });
     });
   });
+
+  describe("text with special characters", () => {
+    withDB((fixture) => {
+      let result: Insight | undefined;
+
+      beforeAll(() => {
+        result = createInsight({
+          db: fixture.db,
+          insight: {
+            brand: 1,
+            text: "Test insight with special characters: !@#$%^&*()",
+            createdAt: new Date().toISOString(),
+          },
+        });
+      });
+
+      it("creates insight with special characters in text", () => {
+        expect(result).toBeDefined();
+        expect(result?.id).toBeDefined();
+        expect(result?.brand).toBe(1);
+        expect(result?.text).toBe(
+          "Test insight with special characters: !@#$%^&*()",
+        );
+        expect(result?.createdAt).toBeInstanceOf(Date);
+      });
+    });
+  });
 });
