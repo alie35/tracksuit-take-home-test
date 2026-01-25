@@ -51,6 +51,7 @@ router.get("/insights/:id", (ctx) => {
 });
 
 router.post("/insights", async (ctx) => {
+  ctx.response.headers.set("Content-Type", "application/json");
   try {
     const body = await ctx.request.body.json();
     const result = createInsight({ db, insight: body });
@@ -70,10 +71,24 @@ router.post("/insights", async (ctx) => {
 });
 
 router.delete("/insights/:id", (ctx) => {
-  ctx.response.headers.set("Content-Type", "application/json");
   const params = ctx.params as Record<string, any>;
-  deleteInsight({ db, id: params.id });
-  ctx.response.status = 204;
+  const result = deleteInsight({ db, id: params.id });
+  if (result.status === "deleted") {
+    ctx.response.status = 204;
+    return;
+  }
+
+  ctx.response.headers.set("Content-Type", "application/json");
+
+  if (result.status === "not_found") {
+    ctx.response.status = 404;
+    ctx.response.body = { error: "Insight not found" };
+    return;
+  } else {
+    ctx.response.status = 500;
+    ctx.response.body = { error: result.message };
+    return;
+  }
 });
 
 const app = new oak.Application();
