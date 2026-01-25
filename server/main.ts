@@ -44,8 +44,9 @@ router.get("/insights", (ctx) => {
 
 router.get("/insights/:id", (ctx) => {
   ctx.response.headers.set("Content-Type", "application/json");
-  const params = ctx.params as Record<string, any>;
-  const result = lookupInsight({ db, id: params.id });
+  const params = ctx.params as Record<string, string>;
+  const id = parseInt(params.id, 10);
+  const result = lookupInsight({ db, id: id });
   ctx.response.body = result;
   ctx.response.status = 200;
 });
@@ -71,8 +72,9 @@ router.post("/insights", async (ctx) => {
 });
 
 router.delete("/insights/:id", (ctx) => {
-  const params = ctx.params as Record<string, any>;
-  const result = deleteInsight({ db, id: params.id });
+  const params = ctx.params as Record<string, string>;
+  const id = parseInt(params.id, 10);
+  const result = deleteInsight({ db, id: id });
   if (result.status === "deleted") {
     ctx.response.status = 204;
     return;
