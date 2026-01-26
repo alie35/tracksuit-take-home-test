@@ -9,11 +9,8 @@ type Input = HasDBClient & {
 const insightInsertSchema = Insight.omit({ id: true, createdAt: true });
 
 export default (input: Input): Insight | undefined => {
-  console.log(`Creating insight:`, input.insight);
-
   const validated = insightInsertSchema.safeParse(input.insight);
   if (!validated.success) {
-    console.log("Validation errors:", validated.error.errors);
     return;
   }
 
