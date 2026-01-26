@@ -39,6 +39,7 @@ export const AddInsight = (props: AddInsightProps) => {
       <h1 className={styles.heading}>Add a new insight</h1>
       <form className={styles.form} onSubmit={addInsight}>
         <label className={styles.field}>
+          Brand
           <select name="brand" className={styles["field-input"]}>
             {BRANDS.map(({ id, name }) => (
               <option value={id} key={id}>{name}</option>

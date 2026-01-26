@@ -37,7 +37,7 @@ export const Insights = (
             insights.map(({ id, text, createdAt, brand }) => (
               <div className={styles.insight} key={id}>
                 <div className={styles["insight-meta"]}>
-                  <span>{brand}</span>
+                  <span>Brand {brand}</span>
                   <div className={styles["insight-meta-details"]}>
                     <span>{new Date(createdAt).toLocaleString('en-NZ')}</span>
                     <Trash2Icon
