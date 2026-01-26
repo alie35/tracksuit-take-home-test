@@ -26,6 +26,26 @@
   padding: var(--size-4);
 }
 
+.field-input.error {
+  border-color: var(--color-red-500);
+}
+
+.errorText {
+  color: var(--color-red-600);
+}
+
+.characterCount {
+  font-size: var(--text-sm);
+  color: var(--color-text-light);
+  text-align: right;
+  margin-top: var(--size-1);
+}
+
+.submit:disabled {
+  background-color: var(--color-grey-300);
+  cursor: not-allowed;
+}
+
 .submit {
   align-self: flex-end;
 }
