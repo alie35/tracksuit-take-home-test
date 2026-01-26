@@ -39,7 +39,7 @@ export const Insights = (
                 <div className={styles["insight-meta"]}>
                   <span>Brand {brand}</span>
                   <div className={styles["insight-meta-details"]}>
-                    <span>{new Date(createdAt).toLocaleString('en-NZ')}</span>
+                    <span>{new Date(createdAt).toLocaleString("en-NZ")}</span>
                     <Trash2Icon
                       className={styles["insight-delete"]}
                       onClick={() =>

@@ -33,7 +33,9 @@ export const AddInsight = (props: AddInsightProps) => {
 
   // Validate form fields using Zod
   const validateForm = (): boolean => {
-    const brandNum = formState.brand ? parseInt(formState.brand, 10) : undefined;
+    const brandNum = formState.brand
+      ? parseInt(formState.brand, 10)
+      : undefined;
     const trimmedText = formState.text.trim();
 
     const result = Insight.omit({ id: true, createdAt: true }).safeParse({
@@ -42,10 +44,10 @@ export const AddInsight = (props: AddInsightProps) => {
     });
 
     if (result.success) {
-      setFormState(prev => ({ 
-        ...prev, 
+      setFormState((prev) => ({
+        ...prev,
         zodErrors: {},
-        isValid: true 
+        isValid: true,
       }));
       return true;
     } else {
@@ -56,10 +58,10 @@ export const AddInsight = (props: AddInsightProps) => {
         text: fieldErrors?.text?.[0],
       };
 
-      setFormState(prev => ({ 
-        ...prev, 
+      setFormState((prev) => ({
+        ...prev,
         zodErrors,
-        isValid: false 
+        isValid: false,
       }));
       return false;
     }
@@ -68,7 +70,7 @@ export const AddInsight = (props: AddInsightProps) => {
   // Handle form submission and creates an insight
   const addInsight = async (e: FormEvent) => {
     e.preventDefault();
-    
+
     if (!validateForm()) {
       return;
     }
@@ -76,7 +78,7 @@ export const AddInsight = (props: AddInsightProps) => {
     const trimmedText = formState.text.trim();
     const brandNum = parseInt(formState.brand, 10);
 
-    setFormState(prev => ({ ...prev, isSubmitting: true, zodErrors: {} }));
+    setFormState((prev) => ({ ...prev, isSubmitting: true, zodErrors: {} }));
 
     try {
       const response = await fetch("/api/insights", {
@@ -105,26 +107,29 @@ export const AddInsight = (props: AddInsightProps) => {
         });
       } else {
         const errorData = await response.json();
-        alert(`Insight could not be created: ${errorData.message || 'Unknown error'}`);
-       
-        setFormState(prev => ({ 
-            ...prev, 
-            isSubmitting: false 
-          }));
-      
+        alert(
+          `Insight could not be created: ${
+            errorData.message || "Unknown error"
+          }`,
+        );
+
+        setFormState((prev) => ({
+          ...prev,
+          isSubmitting: false,
+        }));
       }
     } catch (_error) {
       alert("Insight could not be created. Please try again.");
-      setFormState(prev => ({ 
-        ...prev, 
-        isSubmitting: false 
+      setFormState((prev) => ({
+        ...prev,
+        isSubmitting: false,
       }));
     }
   };
 
   // Updates form state on input change
-  const handleInputChange = (field: 'brand' | 'text', value: string) => {
-    setFormState(prev => ({
+  const handleInputChange = (field: "brand" | "text", value: string) => {
+    setFormState((prev) => ({
       ...prev,
       [field]: value,
       zodErrors: { ...prev.zodErrors, [field]: undefined },
@@ -138,11 +143,13 @@ export const AddInsight = (props: AddInsightProps) => {
       <form className={styles.form} onSubmit={addInsight}>
         <label className={styles.field}>
           Brand
-          <select 
-            name="brand" 
-            className={`${styles["field-input"]} ${formState.zodErrors.brand ? styles.error : ""}`}
+          <select
+            name="brand"
+            className={`${styles["field-input"]} ${
+              formState.zodErrors.brand ? styles.error : ""
+            }`}
             value={formState.brand}
-            onChange={(e) => handleInputChange('brand', e.target.value)}
+            onChange={(e) => handleInputChange("brand", e.target.value)}
           >
             <option value="">Select a brand</option>
             {BRANDS.map(({ id, name }) => (
@@ -150,18 +157,22 @@ export const AddInsight = (props: AddInsightProps) => {
             ))}
           </select>
           {formState.zodErrors.brand && (
-            <span className={styles.errorText}>{formState.zodErrors.brand}</span>
+            <span className={styles.errorText}>
+              {formState.zodErrors.brand}
+            </span>
           )}
         </label>
         <label className={styles.field}>
           Insight
           <textarea
             name="text"
-            className={`${styles["field-input"]} ${formState.zodErrors.text ? styles.error : ""}`}
+            className={`${styles["field-input"]} ${
+              formState.zodErrors.text ? styles.error : ""
+            }`}
             rows={5}
             placeholder="Something insightful..."
             value={formState.text}
-            onChange={(e) => handleInputChange('text', e.target.value)}
+            onChange={(e) => handleInputChange("text", e.target.value)}
           />
           <div className={styles.characterCount}>
             {formState.text.length}/1000 characters
@@ -170,9 +181,9 @@ export const AddInsight = (props: AddInsightProps) => {
             <span className={styles.errorText}>{formState.zodErrors.text}</span>
           )}
         </label>
-        <Button 
-          className={styles.submit} 
-          type="submit" 
+        <Button
+          className={styles.submit}
+          type="submit"
           label={formState.isSubmitting ? "Adding..." : "Add insight"}
           disabled={formState.isSubmitting || !formState.touched}
         />
