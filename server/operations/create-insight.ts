@@ -12,7 +12,10 @@ export default (input: Input): Insight | undefined => {
   console.log(`Creating insight:`, input.insight);
 
   const validated = insightInsertSchema.safeParse(input.insight);
-  if (!validated.success) return;
+  if (!validated.success) {
+    console.log("Validation errors:", validated.error.errors);
+    return;
+  }
 
   const insertData = {
     ...validated.data,

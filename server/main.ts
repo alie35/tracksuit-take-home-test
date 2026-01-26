@@ -58,16 +58,24 @@ router.post("/insights", async (ctx) => {
     const result = createInsight({ db, insight: body });
 
     if (!result) {
-      ctx.response.body = { error: "Insight could not be created" };
-      ctx.response.status = 500;
+      ctx.response.status = 400;
+      ctx.response.body = {
+        error: "Invalid request",
+        message: "The provided insight data is invalid",
+      };
       return;
     }
 
     ctx.response.body = result;
     ctx.response.status = 201;
-  } catch (_error) {
+  } catch (error) {
     ctx.response.status = 400;
-    ctx.response.body = { error: "Invalid request" };
+    ctx.response.body = {
+      error: "Invalid request",
+      message: error instanceof Error
+        ? error.message
+        : "Request body must be valid",
+    };
   }
 });
 

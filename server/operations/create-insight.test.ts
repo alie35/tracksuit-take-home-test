@@ -78,12 +78,8 @@ describe("creating insights in the database", () => {
         });
       });
 
-      it("creates insight with empty text", () => {
-        expect(result).toBeDefined();
-        expect(result?.id).toBeDefined();
-        expect(result?.brand).toBe(1);
-        expect(result?.text).toBe("");
-        expect(result?.createdAt).toBeInstanceOf(Date);
+      it("rejects empty text", () => {
+        expect(result).toBeUndefined();
       });
     });
   });
@@ -111,6 +107,27 @@ describe("creating insights in the database", () => {
           "Test insight with special characters: !@#$%^&*()",
         );
         expect(result?.createdAt).toBeInstanceOf(Date);
+      });
+    });
+  });
+
+  describe("text length validation", () => {
+    withDB((fixture) => {
+      let result: Insight | undefined;
+
+      beforeAll(() => {
+        result = createInsight({
+          db: fixture.db,
+          insight: {
+            brand: 1,
+            text: "a".repeat(1001), // Exceeds 1000 character limit
+            createdAt: new Date().toISOString(),
+          },
+        });
+      });
+
+      it("rejects insights that exceed 1000 characters", () => {
+        expect(result).toBeUndefined();
       });
     });
   });

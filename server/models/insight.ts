@@ -7,7 +7,10 @@ export const Insight = z.object({
     message: "Invalid brand number",
   }),
   createdAt: z.date(),
-  text: z.string(),
+  text: z.string().min(1, "Insight text is required").max(
+    1000,
+    "Insight cannot exceed 1000 characters",
+  ),
 });
 
 export type Insight = z.infer<typeof Insight>;
