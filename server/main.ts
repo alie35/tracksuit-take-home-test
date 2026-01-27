@@ -36,15 +36,49 @@ router.get("/_health", (ctx) => {
 });
 
 router.get("/insights", (ctx) => {
-  const result = listInsights({ db });
-  ctx.response.body = result;
-  ctx.response.status = 200;
+  try {
+    const result = listInsights({ db });
+
+    if (!result) {
+      ctx.response.status = 500;
+      ctx.response.body = {
+        error: "Server error",
+        message: "Could not list insights",
+      };
+      return;
+    }
+
+    ctx.response.body = result;
+    ctx.response.status = 200;
+  } catch (error) {
+    ctx.response.status = 500;
+    ctx.response.body = {
+      error: "Server error",
+      message: "An unexpected error occurred",
+    };
+
+    console.error(error);
+  }
 });
 
 router.get("/insights/:id", (ctx) => {
   const params = ctx.params as Record<string, string>;
   const id = parseInt(params.id, 10);
+
+  if (isNaN(id)) {
+    ctx.response.status = 400;
+    ctx.response.body = { error: "Invalid ID", message: "ID must be a number" };
+    return;
+  }
+
   const result = lookupInsight({ db, id: id });
+
+  if (!result) {
+    ctx.response.status = 404;
+    ctx.response.body = { error: "Insight not found" };
+    return;
+  }
+
   ctx.response.body = result;
   ctx.response.status = 200;
 });
