@@ -10,10 +10,7 @@ export const Insight = z.object({
     },
   ),
   createdAt: z.date(),
-  text: z.string().min(1, "Insight text is required").max(
-    1000,
-    "Insight cannot exceed 1000 characters",
-  ),
+  text: z.string().min(1, "Insight text is required"),
 });
 
 export type Insight = z.infer<typeof Insight>;

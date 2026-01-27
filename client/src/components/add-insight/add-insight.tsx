@@ -51,7 +51,7 @@ export const AddInsight = (props: AddInsightProps) => {
       }));
       return true;
     }
-    
+
       // Extract field-specific errors from Zod validation
       const fieldErrors = result.error?.flatten().fieldErrors;
       const zodErrors = {
@@ -174,9 +174,6 @@ export const AddInsight = (props: AddInsightProps) => {
             value={formState.text}
             onChange={(e) => handleInputChange("text", e.target.value)}
           />
-          <div className={styles.characterCount}>
-            {formState.text.length}/1000 characters
-          </div>
           {formState.zodErrors.text && (
             <span className={styles.errorText}>{formState.zodErrors.text}</span>
           )}
