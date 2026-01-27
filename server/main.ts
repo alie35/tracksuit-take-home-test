@@ -36,14 +36,12 @@ router.get("/_health", (ctx) => {
 });
 
 router.get("/insights", (ctx) => {
-  ctx.response.headers.set("Content-Type", "application/json");
   const result = listInsights({ db });
   ctx.response.body = result;
   ctx.response.status = 200;
 });
 
 router.get("/insights/:id", (ctx) => {
-  ctx.response.headers.set("Content-Type", "application/json");
   const params = ctx.params as Record<string, string>;
   const id = parseInt(params.id, 10);
   const result = lookupInsight({ db, id: id });
@@ -52,8 +50,6 @@ router.get("/insights/:id", (ctx) => {
 });
 
 router.post("/insights", async (ctx) => {
-  ctx.response.headers.set("Content-Type", "application/json");
-
   let body: InsightRequest;
   try {
     body = await ctx.request.body.json();
@@ -101,21 +97,22 @@ router.post("/insights", async (ctx) => {
 router.delete("/insights/:id", (ctx) => {
   const params = ctx.params as Record<string, string>;
   const id = parseInt(params.id, 10);
+
+  if (isNaN(id)) {
+    ctx.response.status = 400;
+    ctx.response.body = { error: "Invalid ID", message: "ID must be a number" };
+    return;
+  }
+
   const result = deleteInsight({ db, id: id });
   if (result.status === "deleted") {
     ctx.response.status = 204;
     return;
   }
 
-  ctx.response.headers.set("Content-Type", "application/json");
-
   if (result.status === "not_found") {
     ctx.response.status = 404;
     ctx.response.body = { error: "Insight not found" };
-    return;
-  } else {
-    ctx.response.status = 500;
-    ctx.response.body = { error: result.message };
     return;
   }
 });
@@ -130,7 +127,19 @@ app.use(async (ctx, next) => {
     "GET, POST, PUT, DELETE, OPTIONS",
   );
   ctx.response.headers.set("Access-Control-Allow-Headers", "Content-Type");
+
   await next();
+
+  if (ctx.response.headers.has("Content-Type")) return;
+
+  // No content responses should not have a body/type
+  if (ctx.response.status === 204 || ctx.response.status === 304) return;
+
+  const body = ctx.response.body;
+
+  if (body !== undefined && body !== null && typeof body === "object") {
+    ctx.response.type = "json";
+  }
 });
 
 app.use(router.routes());
