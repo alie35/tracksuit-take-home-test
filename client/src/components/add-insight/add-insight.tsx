@@ -50,7 +50,8 @@ export const AddInsight = (props: AddInsightProps) => {
         isValid: true,
       }));
       return true;
-    } else {
+    }
+    
       // Extract field-specific errors from Zod validation
       const fieldErrors = result.error?.flatten().fieldErrors;
       const zodErrors = {
@@ -64,7 +65,6 @@ export const AddInsight = (props: AddInsightProps) => {
         isValid: false,
       }));
       return false;
-    }
   };
 
   // Handle form submission and creates an insight

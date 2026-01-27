@@ -24,7 +24,8 @@ export const Insights = (
       onInsightDeleted?.();
       return;
     } else {
-      alert("Failed to delete insight");
+      const errorData = await response.json();
+      alert(`${errorData.error}: ${errorData.message}`);
     }
   };
 
