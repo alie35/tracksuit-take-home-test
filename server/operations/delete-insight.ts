@@ -7,11 +7,9 @@ type Input = HasDBClient & {
 
 export type DeleteResult =
   | { status: "deleted" }
-  | { status: "not_found" }
-  | { status: "error"; message: string };
+  | { status: "not_found" };
 
 export default (input: Input): DeleteResult => {
-
   const [row] = input.db
     .sql<
     insightsTable.Row
