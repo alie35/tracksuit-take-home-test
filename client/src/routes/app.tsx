@@ -9,6 +9,12 @@ export const App = () => {
 
   const fetchInsights = async () => {
     const res = await fetch(`/api/insights`);
+
+    if (!res.ok) {
+      console.error("Failed to fetch insights");
+      return;
+    }
+    
     const data = await res.json();
     setInsights(data);
   };

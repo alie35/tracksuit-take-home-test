@@ -77,7 +77,7 @@ router.post("/insights", async (ctx) => {
       }
 
       ctx.response.status = 500;
-      ctx.response.body = { error: "ServerError", message: result.message };
+      ctx.response.body = { error: "Server error", message: result.message };
       return;
     }
 
