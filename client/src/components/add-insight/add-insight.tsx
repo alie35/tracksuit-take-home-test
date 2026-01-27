@@ -52,19 +52,19 @@ export const AddInsight = (props: AddInsightProps) => {
       return true;
     }
 
-      // Extract field-specific errors from Zod validation
-      const fieldErrors = result.error?.flatten().fieldErrors;
-      const zodErrors = {
-        brand: fieldErrors?.brand?.[0],
-        text: fieldErrors?.text?.[0],
-      };
+    // Extract field-specific errors from Zod validation
+    const fieldErrors = result.error?.flatten().fieldErrors;
+    const zodErrors = {
+      brand: fieldErrors?.brand?.[0],
+      text: fieldErrors?.text?.[0],
+    };
 
-      setFormState((prev) => ({
-        ...prev,
-        zodErrors,
-        isValid: false,
-      }));
-      return false;
+    setFormState((prev) => ({
+      ...prev,
+      zodErrors,
+      isValid: false,
+    }));
+    return false;
   };
 
   // Handle form submission and creates an insight
