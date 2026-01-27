@@ -10,14 +10,14 @@ describe("creating insights in the database", () => {
       let result: Insight | undefined;
 
       beforeAll(() => {
-        result = createInsight({
+        const insightResult = createInsight({
           db: fixture.db,
           insight: {
             brand: 1,
             text: "Test insight",
-            createdAt: new Date().toISOString(),
           },
         });
+        result = insightResult.ok ? insightResult.data : undefined;
       });
 
       it("returns a created insight", () => {
@@ -42,14 +42,14 @@ describe("creating insights in the database", () => {
       let result: Insight | undefined;
 
       beforeAll(() => {
-        result = createInsight({
+        const insightResult = createInsight({
           db: fixture.db,
           insight: {
             brand: 999, // Invalid brand
             text: "Test insight",
-            createdAt: new Date().toISOString(),
           },
         });
+        result = insightResult.ok ? insightResult.data : undefined;
       });
 
       it("returns undefined for invalid input", () => {
@@ -68,14 +68,14 @@ describe("creating insights in the database", () => {
       let result: Insight | undefined;
 
       beforeAll(() => {
-        result = createInsight({
+        const insightResult = createInsight({
           db: fixture.db,
           insight: {
             brand: 1,
             text: "", // Empty text
-            createdAt: new Date().toISOString(),
           },
         });
+        result = insightResult.ok ? insightResult.data : undefined;
       });
 
       it("rejects empty text", () => {
@@ -89,14 +89,14 @@ describe("creating insights in the database", () => {
       let result: Insight | undefined;
 
       beforeAll(() => {
-        result = createInsight({
+        const insightResult = createInsight({
           db: fixture.db,
           insight: {
             brand: 1,
             text: "Test insight with special characters: !@#$%^&*()",
-            createdAt: new Date().toISOString(),
           },
         });
+        result = insightResult.ok ? insightResult.data : undefined;
       });
 
       it("creates insight with special characters in text", () => {
@@ -116,14 +116,14 @@ describe("creating insights in the database", () => {
       let result: Insight | undefined;
 
       beforeAll(() => {
-        result = createInsight({
+        const insightResult = createInsight({
           db: fixture.db,
           insight: {
             brand: 1,
             text: "a".repeat(1001), // Exceeds 1000 character limit
-            createdAt: new Date().toISOString(),
           },
         });
+        result = insightResult.ok ? insightResult.data : undefined;
       });
 
       it("rejects insights that exceed 1000 characters", () => {

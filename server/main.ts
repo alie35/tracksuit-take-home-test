@@ -7,6 +7,7 @@ import listInsights from "./operations/list-insights.ts";
 import lookupInsight from "./operations/lookup-insight.ts";
 import deleteInsight from "./operations/delete-insight.ts";
 import createInsight from "./operations/create-insight.ts";
+import type { InsightRequest } from "$models/insight-request.ts";
 
 console.log("Loading configuration");
 
@@ -52,29 +53,48 @@ router.get("/insights/:id", (ctx) => {
 
 router.post("/insights", async (ctx) => {
   ctx.response.headers.set("Content-Type", "application/json");
+
+  let body: InsightRequest;
   try {
-    const body = await ctx.request.body.json();
-    const result = createInsight({ db, insight: body });
-
-    if (!result) {
-      ctx.response.status = 400;
-      ctx.response.body = {
-        error: "Invalid request",
-        message: "The provided insight data is invalid",
-      };
-      return;
-    }
-
-    ctx.response.body = result;
-    ctx.response.status = 201;
-  } catch (error) {
+    body = await ctx.request.body.json();
+  } catch {
     ctx.response.status = 400;
     ctx.response.body = {
       error: "Invalid request",
-      message: error instanceof Error
-        ? error.message
-        : "Request body must be valid",
+      message: "Request body must be valid JSON",
     };
+    return;
+  }
+
+  try {
+    const result = createInsight({ db, insight: body });
+
+    if (!result.ok) {
+      if (result.kind === "validation") {
+        ctx.response.status = 422;
+        ctx.response.body = {
+          error: "Validation error",
+          message: "Request body is invalid",
+          details: result.fieldErrors,
+        };
+        return;
+      }
+
+      ctx.response.status = 500;
+      ctx.response.body = { error: "ServerError", message: result.message };
+      return;
+    }
+
+    ctx.response.status = 201;
+    ctx.response.body = result.data;
+  } catch (error) {
+    ctx.response.status = 500;
+    ctx.response.body = {
+      error: "Server error",
+      message: "An unexpected error occurred",
+    };
+
+    console.error(error);
   }
 });
 
